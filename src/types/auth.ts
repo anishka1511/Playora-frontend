@@ -13,9 +13,10 @@ export interface LoginRequest{
     password: string;
 }
 
-export interface AuthUser{
-    id: string;
-    name: string;
-    email: string;
-    roles: UserRole[];
+export interface AuthUser {
+  token: string;
+  id: number;
+  name: string;
+  email: string;
+  roles: UserRole[];
 }

@@ -114,7 +114,8 @@
 
 
 
-        <p class="text-gray-500 ">Already have an account? <a href="/login" class="text-blue-500 hover:underline">Log in</a></p>
+
+        <p class="text-gray-500 ">Already have an account? <RouterLink to="/login" class="text-blue-500 hover:underline">Log in</RouterLink></p>
     </form>
 </template>
 
