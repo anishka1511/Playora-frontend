@@ -1,3 +1,13 @@
 
 @import "tailwindcss";
 @import "tailwindcss-primeui";
+
+
+.input-field {
+    @apply w-full px-2 py-1 mt-3 rounded text-gray-600 ring-1 ring-gray-400 focus:outline-none focus:bg-green-50 ;
+}
+
+.submit-button {
+    @apply w-full px-2 py-1 mt-3 rounded text-white bg-green-700 hover:bg-green-800 transition-colors;
+}
+
