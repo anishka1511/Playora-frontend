@@ -1,9 +1,9 @@
 <template>
     <form @submit.prevent="handleSignup">
          <div class="flex flex-col gap-2">
-            <label class="text-md text-gray-700">
+            <p class="text-md text-gray-400">
                 Register as:
-            </label>
+            </p>
 
             <SelectButton
                 v-model="role"
@@ -45,13 +45,58 @@
         </div>
         <div>
             <!-- <label>Password</label> -->
-            <input v-model="password" type="password" placeholder="Password" class="input-field" />
-            <span v-if="errors.password"class="text-sm text-red-700">{{ errors.password }}</span>
+            <!-- <input v-model="password" type="password" placeholder="Password" class="input-field" />
+            <span v-if="errors.password"class="text-sm text-red-700">{{ errors.password }}</span> -->
+
+            <!-- Password -->
+      
+            <div class="relative">
+                <input
+                    v-model="password"
+                    :type="showPassword ? 'password' : 'text'"
+                    placeholder="Password"
+                    class="input-field pr-10"
+                />
+
+                <button
+                    type="button"
+                    @click="showPassword = !showPassword"
+                    class="absolute right-3 top-[60%] -translate-y-1/2  text-gray-500"
+                >
+                    <i :class="showPassword ? 'pi pi-eye-slash' : 'pi pi-eye'" ></i>
+                </button>
+            </div>
+
+            <span v-if="errors.password" class="block mt-1 text-sm text-red-600">
+                {{ errors.password }}
+            </span>
+        
         </div>
         <div>
             <!-- <label>Password</label> -->
-            <input v-model="confirmPassword" type="password" placeholder="Confirm Password" class="input-field" />
-            <div v-if="errors.confirmPassword" class="text-sm text-red-700">{{ errors.confirmPassword }}</div>
+            <!-- <input v-model="confirmPassword" type="password" placeholder="Confirm Password" class="input-field" />
+            <div v-if="errors.confirmPassword" class="text-sm text-red-700">{{ errors.confirmPassword }}</div> -->
+
+            <div class="relative">
+                <input
+                    v-model="confirmPassword"
+                    :type="showConfirmPassword ? 'password' : 'text'"
+                    placeholder="Confirm Password"
+                    class="input-field pr-10"
+                />
+
+                <button
+                    type="button"
+                    @click="showConfirmPassword = !showConfirmPassword"
+                    class="absolute right-3 top-[60%] -translate-y-1/2  text-gray-500"
+                >
+                    <i :class="showConfirmPassword ? 'pi pi-eye-slash' : 'pi pi-eye'" ></i>
+                </button>
+            </div>
+
+            <span v-if="errors.confirmPassword" class="block mt-1 text-sm text-red-600">
+                {{ errors.confirmPassword }}
+            </span>
 
         </div>
         <div>
@@ -64,7 +109,12 @@
        
 
      
-        <button type="submit"  class="submit-button text-lg">Sign Up</button>
+        <button type="submit"  class="submit-button mb-4 text-lg">Sign Up</button>
+
+
+
+
+        <p class="text-gray-500 ">Already have an account? <a href="/login" class="text-blue-500 hover:underline">Log in</a></p>
     </form>
 </template>
 
@@ -87,6 +137,9 @@ const password = ref('');
 const confirmPassword= ref('');
 const phone = ref('');
 const role = ref<UserRole>('PLAYER');
+
+const showPassword = ref(false);
+const showConfirmPassword = ref(false);
 
 
 
