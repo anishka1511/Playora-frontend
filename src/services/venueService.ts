@@ -42,3 +42,8 @@ export const getDashboardStats = async () => {
     const response = await api.get('/api/venue-owner/dashboard/stats');
     return response.data;
 }
+
+export const getVenueImages = async (venueId: number) => {
+    const response = await api.get(`/api/venue-owner/venues/${venueId}/images`);
+    return response.data;
+}

@@ -7,6 +7,7 @@ import BookingRequests from '../views/venue owner/BookingRequests.vue';
 import BookingCalendar from '../views/venue owner/BookingCalender.vue';
 import VenueOwnerLayout from '../views/venue owner/VenueOwnerLayout.vue';
 import AddVenueForm from '../views/venue owner/AddVenueForm.vue';
+import MyVenues from '../views/venue owner/MyVenue.vue';
 
 const routes = [
     {
@@ -41,6 +42,10 @@ const routes = [
         {
             path: 'venues/new',
             component: AddVenueForm
+        },
+        {
+            path: 'venues',
+            component: MyVenues
         }
     ]
 },

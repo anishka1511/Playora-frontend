@@ -34,6 +34,14 @@
                     </RouterLink>
 
                     <RouterLink
+                        to="/venue-owner/venues"
+                        class="nav-link"
+                        active-class="active-link"
+                    >
+                        My Venues
+                    </RouterLink>
+
+                    <RouterLink
                         to="/venue-owner/booking-requests"
                         class="nav-link"
                         active-class="active-link"
