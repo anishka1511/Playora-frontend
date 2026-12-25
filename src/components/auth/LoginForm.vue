@@ -87,6 +87,7 @@
 import { ref } from 'vue';
 import {useAuthStore} from '../../stores/authStore';
 import { useValidation } from '../../composables/useValidation';
+import { getDashboardPath } from '../../utils/redirectByRole';
 
 import { useRouter } from 'vue-router';
 
@@ -153,7 +154,7 @@ const handleLogin = async () => {
 
     try {
         await authStore.login(loginData);
-        router.push('/dashboard');
+        router.push(getDashboardPath(role.value));
     } catch (error: any) {
         if (error.response?.status === 409 && error.response?.data?.code === 'ROLE_NOT_ASSIGNED') {
             const wantsToAddRole = confirm(
@@ -163,7 +164,7 @@ const handleLogin = async () => {
             if (wantsToAddRole) {
                 try {
                     await authStore.addRole(loginData);
-                    router.push('/dashboard');
+                    router.push(getDashboardPath(role.value));
                 } catch (addRoleError) {
                     alert('Could not add role');
                 }

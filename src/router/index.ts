@@ -1,7 +1,8 @@
 import {createRouter, createWebHistory} from 'vue-router';
 import Login from '../views/Login.vue';
 import Signup from '../views/SignUp.vue';
-import Dashboard from '../views/venue owner/Dashboard.vue';
+import venueOwnerDashboard from '../views/venue owner/Dashboard.vue';
+import playerDashboard from '../views/player/DashBoard.vue';
 import BookingRequests from '../views/venue owner/BookingRequests.vue';
 import BookingCalendar from '../views/venue owner/BookingCalender.vue';
 
@@ -20,18 +21,29 @@ const routes = [
         component: Signup
     },
     {
-        path: '/dashboard',
-         component: Dashboard
-},
-
-  {
-        path: '/venue-owner/booking-requests',
-         component: BookingRequests
+        path: '/venue-owner/dashboard',
+         component: venueOwnerDashboard,
+        meta: { requiresAuth: true , role: 'VENUE_OWNER'}
     },
-      {
+    
+
+    {
+        path: '/venue-owner/booking-requests',
+         component: BookingRequests,
+         meta: { requiresAuth: true , role: 'VENUE_OWNER'}
+    },
+    {
         path: '/venue-owner/booking-calendar',
-         component: BookingCalendar
-    }
+        component: BookingCalendar,
+        meta: { requiresAuth: true , role: 'VENUE_OWNER'}
+
+    },
+//===================================================================================================
+    {
+        path: '/player/dashboard',
+        component: playerDashboard,
+        meta: { requiresAuth: true , role: 'PLAYER'}
+    },
 
 ];
 

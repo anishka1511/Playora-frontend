@@ -2,13 +2,14 @@ import {defineStore} from 'pinia';
 import {ref} from 'vue';
 
 
-import type{AuthUser, SignUpRequest, LoginRequest} from '../types/auth';
+import type{AuthUser, SignUpRequest, LoginRequest, UserRole} from '../types/auth';
 import {registerUser, loginUser, logoutUser, getCurrentUser, addRoleAndLogin} from '../services/authService';
 
 export const useAuthStore= defineStore('auth',()=>{
     const user= ref<AuthUser|null>(null);
     const isAuthenticated= ref<boolean>(false);
     const isLoading= ref<boolean>(false);
+    const activeRole= ref<UserRole|null>(null);
 
     const login = async (data: LoginRequest) => {
     isLoading.value = true;
@@ -16,7 +17,10 @@ export const useAuthStore= defineStore('auth',()=>{
     try {
         user.value = await loginUser(data);
         localStorage.setItem('token', user.value.token);
+        localStorage.setItem('activeRole', data.role);
+
         isAuthenticated.value = true;
+        activeRole.value = data.role; 
     } finally {
         isLoading.value = false;
     }
@@ -29,6 +33,8 @@ const addRole = async (data: LoginRequest) => {
         user.value = await addRoleAndLogin(data);
         localStorage.setItem('token', user.value.token);
         isAuthenticated.value = true;
+        activeRole.value = data.role;
+        localStorage.setItem('activeRole', data.role);
     } finally {
         isLoading.value = false;
     }
@@ -55,6 +61,8 @@ const addRole = async (data: LoginRequest) => {
             user.value= null;
             isAuthenticated.value= false;
             isLoading.value= false;
+            localStorage.removeItem('token');
+            localStorage.removeItem('activeRole');
         }
     };
 
@@ -76,6 +84,7 @@ const addRole = async (data: LoginRequest) => {
         user,
         isAuthenticated,
         isLoading,
+        activeRole,
         login,
         addRole,
         signup,
