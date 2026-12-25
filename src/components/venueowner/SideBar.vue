@@ -1,14 +1,17 @@
 
 <template>
-    <aside class="w-64 shrink-0 min-h-screen bg-white border-r border-gray-200 p-5 flex flex-col">
+    <aside class="w-80 shrink-0 min-h-screen bg-white border-r border-gray-200 p-5 flex flex-col">
 
         <div class="flex flex-col min-h-[calc(100vh-2.5rem)] justify-between">
 
             <div>
                 <div class="mb-10">
-                    <h1 class="text-2xl font-bold text-green-700">
-                        Venue Owner.
+                    <h1 class="text-4xl my-2 font-bold text-green-700">
+                        Playora
                     </h1>
+                    <p class="text-md mb-2 text-gray-500">
+                        Venue Owner Dashboard
+                    </p>
 
                     <p class="text-xs text-gray-400 mt-1">
                         Track and manage your events and bookings.
@@ -50,7 +53,7 @@
             </div>
 
             <!-- Add Event -->
-            <Button class="block w-full text-center bg-green-700 text-white rounded-lg p-3 my-8 hover:bg-green-800 transition">
+            <Button class="block w-full text-center bg-green-700 text-white rounded-lg p-3 my-2 hover:bg-green-800 transition">
     
                 Logout
            </Button>

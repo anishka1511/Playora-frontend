@@ -5,7 +5,8 @@ import venueOwnerDashboard from '../views/venue owner/Dashboard.vue';
 import playerDashboard from '../views/player/DashBoard.vue';
 import BookingRequests from '../views/venue owner/BookingRequests.vue';
 import BookingCalendar from '../views/venue owner/BookingCalender.vue';
-
+import VenueOwnerLayout from '../views/venue owner/VenueOwnerLayout.vue';
+import AddVenueForm from '../views/venue owner/AddVenueForm.vue';
 
 const routes = [
     {
@@ -20,24 +21,29 @@ const routes = [
         path: '/signup',
         component: Signup
     },
-    {
-        path: '/venue-owner/dashboard',
-         component: venueOwnerDashboard,
-        meta: { requiresAuth: true , role: 'VENUE_OWNER'}
-    },
-    
-
-    {
-        path: '/venue-owner/booking-requests',
-         component: BookingRequests,
-         meta: { requiresAuth: true , role: 'VENUE_OWNER'}
-    },
-    {
-        path: '/venue-owner/booking-calendar',
-        component: BookingCalendar,
-        meta: { requiresAuth: true , role: 'VENUE_OWNER'}
-
-    },
+   {
+    path: '/venue-owner',
+    component: VenueOwnerLayout,
+    meta: { requiresAuth: true, role: 'VENUE_OWNER' },
+    children: [
+        {
+            path: 'dashboard',
+            component: venueOwnerDashboard
+        },
+        {
+            path: 'booking-requests',
+            component: BookingRequests
+        },
+        {
+            path: 'booking-calendar',
+            component: BookingCalendar
+        },
+        {
+            path: 'venues/new',
+            component: AddVenueForm
+        }
+    ]
+},
 //===================================================================================================
     {
         path: '/player/dashboard',
