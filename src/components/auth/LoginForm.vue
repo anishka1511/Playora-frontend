@@ -1,8 +1,8 @@
 <template>
     <form @submit.prevent="handleLogin">
-         <!-- <div class="flex flex-col gap-2">
+         <div class="flex flex-col gap-2">
             <p class="text-md text-gray-400">
-                Register as:
+                Select your role:
             </p>
 
             <SelectButton
@@ -31,7 +31,7 @@
                 [&_.p-togglebutton:not(.p-togglebutton-checked)_.p-togglebutton-content]:!text-gray-500
     "
             />
-        </div> -->
+        </div>
         
         <div>
             <!-- <label>Email</label> -->
@@ -91,8 +91,8 @@ import { useValidation } from '../../composables/useValidation';
 import { useRouter } from 'vue-router';
 
 const router = useRouter();
-// import SelectButton from 'primevue/selectbutton';
-import type { LoginRequest } from '../../types/auth';
+import SelectButton from 'primevue/selectbutton';
+import type { LoginRequest , UserRole} from '../../types/auth';
 
 const authStore = useAuthStore();
 const {errors, validateLogin} = useValidation();
@@ -100,7 +100,7 @@ const {errors, validateLogin} = useValidation();
 const email = ref('');
 const password = ref('');
 
-// const role = ref<UserRole>('PLAYER');
+const role = ref<UserRole>('PLAYER');
 
 const showPassword = ref(false);
 
@@ -109,29 +109,71 @@ const showPassword = ref(false);
 
 
 
-const handleLogin= async () => {
-    const isValid= validateLogin(
+// const handleLogin= async () => {
+//     const isValid= validateLogin(
+//         email.value,
+//         password.value
+//     );
+
+//     if(!isValid){
+//         return;
+//     }
+
+//   const loginData: LoginRequest = {
+//     email: email.value,
+//     password: password.value,
+//     // role: role.value,
+//   };
+
+//   try {
+//     await authStore.login(loginData);
+//     router.push('/dashboard');
+//     alert('Login successful!');
+//   } catch (error) {
+//     alert('Login failed');
+//   }
+// };
+
+
+const handleLogin = async () => {
+    const isValid = validateLogin(
         email.value,
         password.value
     );
 
-    if(!isValid){
+    if (!isValid) {
         return;
     }
 
-  const loginData: LoginRequest = {
-    email: email.value,
-    password: password.value,
-    // role: role.value,
-  };
+    const loginData: LoginRequest = {
+        email: email.value,
+        password: password.value,
+        role: role.value,
+    };
 
-  try {
-    await authStore.login(loginData);
-    router.push('/dashboard');
-    alert('Login successful!');
-  } catch (error) {
-    alert('Login failed');
-  }
+    try {
+        await authStore.login(loginData);
+        router.push('/dashboard');
+    } catch (error: any) {
+        if (error.response?.status === 409 && error.response?.data?.code === 'ROLE_NOT_ASSIGNED') {
+            const wantsToAddRole = confirm(
+                `This account is not registered as ${role.value}. Do you want to add this role as well?`
+            );
+
+            if (wantsToAddRole) {
+                try {
+                    await authStore.addRole(loginData);
+                    router.push('/dashboard');
+                } catch (addRoleError) {
+                    alert('Could not add role');
+                }
+            }
+
+            return;
+        }
+
+        alert('Login failed');
+    }
 };
 
 

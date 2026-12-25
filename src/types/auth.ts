@@ -11,6 +11,7 @@ export interface SignUpRequest{
 export interface LoginRequest{
     email: string;
     password: string;
+    role: UserRole;
 }
 
 export interface AuthUser {

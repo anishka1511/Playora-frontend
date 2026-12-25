@@ -1,6 +1,6 @@
 <script setup lang="ts">
 </script>
 
-<template>
+<template class="flex min-h-screen">
   <RouterView />
 </template>

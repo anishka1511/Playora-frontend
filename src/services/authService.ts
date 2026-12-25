@@ -21,3 +21,8 @@ export const getCurrentUser= async()=>{
     const response= await api.get<AuthUser>('/api/auth/current-user');
     return response.data;
 }
+
+export const addRoleAndLogin= async(data: LoginRequest) => {
+    const response= await api.post<AuthUser>('/api/auth/add-role',data);
+    return response.data;
+}

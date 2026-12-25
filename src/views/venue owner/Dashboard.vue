@@ -1,5 +1,7 @@
 <template>
-  <div class="min-h-screen bg-gray-50 p-8">
+  <div class="flex h-screen overflow-hidden bg-gray-50 p-8">
+
+    <SideBar />
     <h1 class="text-3xl font-bold text-gray-900">
       Hi {{ authStore.user?.name }}, welcome back! 👋
     </h1>
@@ -13,7 +15,8 @@
 
 
 <script setup lang="ts">
-import { useAuthStore } from '../stores/authStore';
+import { useAuthStore } from '../../stores/authStore.ts';
+import SideBar from '../../components/venueowner/SideBar.vue';
 
 const authStore = useAuthStore();
 </script>

@@ -3,23 +3,36 @@ import {ref} from 'vue';
 
 
 import type{AuthUser, SignUpRequest, LoginRequest} from '../types/auth';
-import {registerUser, loginUser, logoutUser, getCurrentUser} from '../services/authService';
+import {registerUser, loginUser, logoutUser, getCurrentUser, addRoleAndLogin} from '../services/authService';
 
 export const useAuthStore= defineStore('auth',()=>{
     const user= ref<AuthUser|null>(null);
     const isAuthenticated= ref<boolean>(false);
     const isLoading= ref<boolean>(false);
 
-    const login= async(data: LoginRequest)=>{
-        isLoading.value= true;
+    const login = async (data: LoginRequest) => {
+    isLoading.value = true;
 
-        try{
-            user.value= await loginUser(data);
-            isAuthenticated.value= true;
-        }finally{
-            isLoading.value= false;
-        }
-    };
+    try {
+        user.value = await loginUser(data);
+        localStorage.setItem('token', user.value.token);
+        isAuthenticated.value = true;
+    } finally {
+        isLoading.value = false;
+    }
+};
+
+const addRole = async (data: LoginRequest) => {
+    isLoading.value = true;
+
+    try {
+        user.value = await addRoleAndLogin(data);
+        localStorage.setItem('token', user.value.token);
+        isAuthenticated.value = true;
+    } finally {
+        isLoading.value = false;
+    }
+};
 
 
     const signup= async(data: SignUpRequest)=>{
@@ -64,6 +77,7 @@ export const useAuthStore= defineStore('auth',()=>{
         isAuthenticated,
         isLoading,
         login,
+        addRole,
         signup,
         logout,
         fetchCurrentUser
