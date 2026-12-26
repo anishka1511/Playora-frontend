@@ -69,3 +69,31 @@ export const rejectBooking = async (id: number) => {
     );
     return response.data;
 };
+
+//=========================================================================================
+
+export const getVenueById = async (venueId: number) => {
+    const response = await api.get(`/api/venues/${venueId}`);
+    return response.data;
+};
+
+export const getVenueSpaces = async (venueId: number) => {
+    const response = await api.get(`/api/venues/${venueId}/spaces`);
+    return response.data;
+};
+
+export const getVenueHours = async (venueId: number) => {
+    const response = await api.get(`/api/venues/${venueId}/operating-hours`);
+    return response.data;
+};
+
+export const getPublicVenueImages = async (venueId: number) => {
+    const response = await api.get(`/api/venues/${venueId}/images`);
+    return response.data;
+};
+
+//==========================================================================================
+export const getAllVenues = async () => {
+    const response = await api.get('/api/venues');
+    return response.data;
+};

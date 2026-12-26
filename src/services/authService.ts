@@ -26,3 +26,19 @@ export const addRoleAndLogin= async(data: LoginRequest) => {
     const response= await api.post<AuthUser>('/api/auth/add-role',data);
     return response.data;
 }
+
+//======================================================================================
+
+export const getProfile = async () => {
+    const response = await api.get('/api/users/me');
+    return response.data;
+};
+
+export const updateProfile = async (data: {
+    name: string;
+    email: string;
+    phone: string;
+}) => {
+    const response = await api.put('/api/users/me', data);
+    return response.data;
+};

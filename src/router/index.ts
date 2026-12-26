@@ -4,10 +4,15 @@ import Signup from '../views/SignUp.vue';
 import venueOwnerDashboard from '../views/venue owner/Dashboard.vue';
 import playerDashboard from '../views/player/DashBoard.vue';
 import BookingRequests from '../views/venue owner/BookingRequests.vue';
-import BookingCalendar from '../views/venue owner/BookingCalender.vue';
+import VenueDetailsPage from '../views/venue owner/VenueDetailsPage.vue';
 import VenueOwnerLayout from '../views/venue owner/VenueOwnerLayout.vue';
 import AddVenueForm from '../views/venue owner/AddVenueForm.vue';
 import MyVenues from '../views/venue owner/MyVenue.vue';
+import Profile from '../views/venue owner/Profile.vue';
+import PlayerLayout from '../views/player/PlayerLayout.vue';
+import PlayerMatches from '../views/player/Matches.vue';
+import PlayerActivity from '../views/player/MyActivty.vue';
+import PlayerVenueDetails from '../views/player/VenueDetailsPage.vue';
 
 const routes = [
     {
@@ -36,8 +41,8 @@ const routes = [
             component: BookingRequests
         },
         {
-            path: 'booking-calendar',
-            component: BookingCalendar
+            path: 'profile',
+            component: Profile
         },
         {
             path: 'venues/new',
@@ -46,15 +51,40 @@ const routes = [
         {
             path: 'venues',
             component: MyVenues
-        }
+        },{
+    path: 'venues/:id',
+    component: VenueDetailsPage
+}
     ]
 },
 //===================================================================================================
     {
-        path: '/player/dashboard',
-        component: playerDashboard,
-        meta: { requiresAuth: true , role: 'PLAYER'}
-    },
+    path: '/player',
+    component: PlayerLayout,
+    meta: { requiresAuth: true, role: 'PLAYER' },
+    children: [
+        {
+            path: 'dashboard',
+            component: playerDashboard
+        },
+        {
+            path: 'venues/:id',
+            component: PlayerVenueDetails
+        },
+        {
+            path: 'matches',
+            component: PlayerMatches
+        },
+        {
+            path: 'activity',
+            component: PlayerActivity
+        },
+        {
+            path: 'profile',
+            component: Profile
+        }
+        ]
+    }
 
 ];
 

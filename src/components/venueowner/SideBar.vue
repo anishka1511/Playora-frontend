@@ -50,11 +50,11 @@
                     </RouterLink>
 
                     <RouterLink
-                        to="/venue-owner/booking-calendar"
+                        to="/venue-owner/profile"
                         class="nav-link"
                         active-class="active-link"
                     >
-                        Booking calendar
+                        Profile
                     </RouterLink>
 
                 </nav>
