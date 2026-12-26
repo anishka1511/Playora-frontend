@@ -47,3 +47,25 @@ export const getVenueImages = async (venueId: number) => {
     const response = await api.get(`/api/venue-owner/venues/${venueId}/images`);
     return response.data;
 }
+
+
+//==========================================================================
+
+export const getOwnerBookings = async () => {
+    const response = await api.get('/api/venue-owner/venues/bookings');
+    return response.data;
+};
+
+export const acceptBooking = async (id: number) => {
+    const response = await api.post(
+        `/api/venue-owner/venues/bookings/${id}/accept`
+    );
+    return response.data;
+};
+
+export const rejectBooking = async (id: number) => {
+    const response = await api.post(
+        `/api/venue-owner/venues/bookings/${id}/reject`
+    );
+    return response.data;
+};
