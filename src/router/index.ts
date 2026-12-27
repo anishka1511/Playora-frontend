@@ -13,7 +13,7 @@ import PlayerLayout from '../views/player/PlayerLayout.vue';
 import PlayerMatches from '../views/player/Matches.vue';
 import PlayerActivity from '../views/player/MyActivty.vue';
 import PlayerVenueDetails from '../views/player/VenueDetailsPage.vue';
-
+import BookVenue from '../views/player/BookVenue.vue';
 const routes = [
     {
         path: '/',
@@ -82,6 +82,10 @@ const routes = [
         {
             path: 'profile',
             component: Profile
+        },
+        {
+            path: 'venues/:id/book',
+            component: BookVenue
         }
         ]
     }

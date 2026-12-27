@@ -1,6 +1,6 @@
 <template>
     <form @submit.prevent="handleSignup">
-         <div class="flex flex-col gap-2">
+         <div class="flex flex-col">
             <p class="text-md text-gray-400">
                 Register as:
             </p>
@@ -124,6 +124,10 @@
 import { ref } from 'vue';
 import {useAuthStore} from '../../stores/authStore';
 import { useValidation } from '../../composables/useValidation';
+import { getDashboardPath } from '../../utils/redirectByRole';
+import { useRouter } from 'vue-router';
+
+const router = useRouter();
 
 
 import SelectButton from 'primevue/selectbutton';
@@ -167,12 +171,19 @@ const handleSignup= async () => {
     role: role.value,
   };
 
-  try {
-    await authStore.signup(signupData);
-    alert('Registration successful!');
-  } catch (error) {
-    alert('Registration failed');
-  }
+//   try {
+//     await authStore.signup(signupData);
+//     alert('Registration successful!');
+//   } catch (error) {
+//     alert('Registration failed');
+//   }
+
+    try {
+        await authStore.signup(signupData);
+        router.push(getDashboardPath(role.value));
+    } catch (error) {
+        console.error('Login failed', error);
+    }
 };
 
 </script>  

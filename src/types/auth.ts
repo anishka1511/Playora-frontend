@@ -14,7 +14,7 @@ export interface LoginRequest{
     role: UserRole;
 }
 
-export interface AuthUser {
+export interface AuthUser {//login response
   token: string;
   id: number;
   name: string;

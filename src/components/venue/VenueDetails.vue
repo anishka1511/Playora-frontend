@@ -1,3 +1,5 @@
+
+//common component to display venue details for both players and venue owners
 <template>
   <div>
     <p v-if="loading" class="text-gray-500">Loading venue...</p>
@@ -20,9 +22,11 @@
         </div>
 
         <div v-else class="flex gap-2">
-          <button class="rounded bg-green-700 px-4 py-2 text-white">
-            Book
-          </button>
+        <button
+          class="rounded bg-green-700 px-4 py-2 text-white"
+          @click="goToBook">
+          Book
+        </button>
         </div>
       </div>
 
@@ -70,6 +74,11 @@
 
 <script setup lang="ts">
 import { onMounted, ref } from 'vue';
+import { useRouter } from 'vue-router';
+
+const router = useRouter();
+
+
 import {
   getVenueById,
   getVenueSpaces,
@@ -82,6 +91,12 @@ const props = defineProps<{
   canManage: boolean;
 }>();
 
+
+
+
+const goToBook = () => {
+  router.push(`/player/venues/${props.venueId}/book`);
+};
 const loading = ref(true);
 const error = ref('');
 const venue = ref<any>({});

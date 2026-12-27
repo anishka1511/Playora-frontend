@@ -12,6 +12,11 @@ export const loginUser= async(data: LoginRequest)=>{
     return response.data;
 }
 
+export const addRoleAndLogin= async(data: LoginRequest) => {
+    const response= await api.post<AuthUser>('/api/auth/add-role',data);
+    return response.data;
+}
+
 export const logoutUser= async()=>{
     const response= await api.post('/api/auth/logout');
     return response.data;
@@ -22,10 +27,7 @@ export const getCurrentUser= async()=>{
     return response.data;
 }
 
-export const addRoleAndLogin= async(data: LoginRequest) => {
-    const response= await api.post<AuthUser>('/api/auth/add-role',data);
-    return response.data;
-}
+
 
 //======================================================================================
 

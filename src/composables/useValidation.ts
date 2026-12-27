@@ -37,7 +37,7 @@ export function useValidation() {
         }
 
         return Object.keys(errors.value).length === 0;
-};
+    };
 
 
     const validateLogin = (email: string, password: string) => {

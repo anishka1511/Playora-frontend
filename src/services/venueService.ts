@@ -97,3 +97,32 @@ export const getAllVenues = async () => {
     const response = await api.get('/api/venues');
     return response.data;
 };
+//==================================================================================
+export const getSpaceSlots = async (spaceId: number, date: string) => {
+    const response = await api.get(`/api/player/spaces/${spaceId}/slots`, {
+        params: { date }
+    });
+    return response.data;
+};
+
+export const checkSlot = async (
+    spaceId: number,
+    date: string,
+    startTime: string,
+    endTime: string
+) => {
+    const response = await api.get(`/api/player/spaces/${spaceId}/slots/check`, {
+        params: { date, startTime, endTime }
+    });
+    return response.data;
+};
+
+export const createBooking = async (data: {
+    spaceId: number;
+    bookingDate: string;
+    startTime: string;
+    endTime: string;
+}) => {
+    const response = await api.post('/api/player/bookings', data);
+    return response.data;
+};

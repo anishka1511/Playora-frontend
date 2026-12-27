@@ -1,6 +1,6 @@
 <template>
     <form @submit.prevent="handleLogin">
-         <div class="flex flex-col gap-2">
+         <div class="flex flex-col ">
             <p class="text-md text-gray-400">
                 Select your role:
             </p>
