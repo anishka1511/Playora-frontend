@@ -68,9 +68,17 @@
 </template>
 
 <script setup lang="ts">
+import { useRouter } from 'vue-router';
+import { useAuthStore } from '../../stores/authStore';
+
+
 import { onMounted, ref } from 'vue';
 import { getProfile, updateProfile } from '../../services/authService';
 
+
+
+const router = useRouter();
+const authStore = useAuthStore();
 const loading = ref(true);
 const error = ref('');
 const editing = ref(false);
@@ -111,10 +119,27 @@ const startEdit = () => {
   editing.value = true;
 };
 
+// const saveProfile = async () => {
+//   try {
+//     profile.value = await updateProfile(form.value);
+//     editing.value = false;
+//   } catch (err) {
+//     error.value = 'Could not update profile';
+//   }
+// };
+
 const saveProfile = async () => {
+  const oldEmail = profile.value.email;
+
   try {
     profile.value = await updateProfile(form.value);
     editing.value = false;
+
+    if (form.value.email !== oldEmail) {
+      alert('Email changed. Please log in again.');
+      await authStore.logout();
+      router.push('/login');
+    }
   } catch (err) {
     error.value = 'Could not update profile';
   }
