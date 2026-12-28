@@ -57,6 +57,8 @@ const addRole = async (data: LoginRequest) => {
         try{
             await logoutUser();
             
+        }catch(error){
+            console.error('Error during logout:', error);
         }finally{
             user.value= null;
             isAuthenticated.value= false;

@@ -115,7 +115,8 @@
 
 
 
-        <p class="text-gray-500 ">Already have an account? <RouterLink to="/login" class="text-blue-500 hover:underline">Log in</RouterLink></p>
+        <p class="text-gray-500 ">Already have an account ? <RouterLink to="/login" class="text-blue-500 hover:underline">Log in</RouterLink></p>
+       <p class="text-gray-500 mt-1 text-sm">To add role to an existing account, please login with the role.</p>
     </form>
 </template>
 

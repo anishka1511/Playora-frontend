@@ -1,6 +1,6 @@
 <template>
   <div>
-    <h1 class="text-3xl font-bold text-gray-900">
+    <h1 class="page-header">
       Hi {{ authStore.user?.name }}, welcome back!
     </h1>
     <p class="mt-2 text-gray-600">
@@ -10,33 +10,36 @@
     <p v-if="loading" class="mt-6 text-gray-500">Loading stats...</p>
     <p v-else-if="error" class="mt-6 text-red-600">{{ error }}</p>
 
-    <div v-else class="mt-8 grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3">
-      <div class="rounded-lg bg-white p-5 shadow">
+
+    <div v-else class="mt-8 grid grid-cols-3 gap-4">
+      <div class="card">
         <p class="text-sm text-gray-500">Venues</p>
         <p class="mt-2 text-3xl font-bold text-gray-900">{{ stats.venueCount }}</p>
       </div>
 
-      <div class="rounded-lg bg-white p-5 shadow">
+      <div class="card">
         <p class="text-sm text-gray-500">Spaces</p>
         <p class="mt-2 text-3xl font-bold text-gray-900">{{ stats.spaceCount }}</p>
       </div>
 
-      <div class="rounded-lg bg-white p-5 shadow">
+
+
+      <div class="card">
         <p class="text-sm text-gray-500">Total bookings</p>
         <p class="mt-2 text-3xl font-bold text-gray-900">{{ stats.totalBookings }}</p>
       </div>
 
-      <div class="rounded-lg bg-white p-5 shadow">
+      <div class="card">
         <p class="text-sm text-gray-500">Pending requests</p>
         <p class="mt-2 text-3xl font-bold text-gray-900">{{ stats.pendingRequests }}</p>
       </div>
 
-      <div class="rounded-lg bg-white p-5 shadow">
+      <div class="card">
         <p class="text-sm text-gray-500">Confirmed bookings</p>
         <p class="mt-2 text-3xl font-bold text-gray-900">{{ stats.confirmedBookings }}</p>
       </div>
 
-      <div class="rounded-lg bg-white p-5 shadow">
+      <div class="card">
         <p class="text-sm text-gray-500">Today's bookings</p>
         <p class="mt-2 text-3xl font-bold text-gray-900">{{ stats.todayBookings }}</p>
       </div>
@@ -44,7 +47,7 @@
 
     <RouterLink
       to="/venue-owner/venues/new"
-      class="mt-8 inline-block rounded bg-green-700 px-4 py-2 text-white"
+      class="green-button  mt-8"
     >
       Add Venue
     </RouterLink>
@@ -75,7 +78,7 @@ onMounted(async () => {
   } catch (err) {
     error.value = 'Could not load dashboard stats';
   } finally {
-    loading.value = false;
+  loading.value = false;
   }
 });
 </script>

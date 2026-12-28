@@ -11,3 +11,18 @@
     @apply w-full px-2 py-1 mt-3 rounded text-white bg-green-700 hover:bg-green-800 transition-colors;
 }
 
+.card {
+    @apply rounded-lg bg-white p-5 shadow;
+}
+
+.card-image {
+    @apply overflow-hidden rounded-lg bg-white shadow;
+}
+
+.page-header{
+    @apply text-3xl font-bold text-gray-900;
+}
+
+.green-button{
+    @apply inline-block rounded bg-green-700 px-4 py-2 text-white;
+}

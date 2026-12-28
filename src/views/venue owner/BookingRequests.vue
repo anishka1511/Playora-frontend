@@ -10,15 +10,16 @@
         v-for="tab in tabs"
         :key="tab"
         class="rounded px-4 py-2 text-sm"
-        :class="selectedTab === tab ? 'bg-green-700 text-white' : 'bg-white text-gray-600'"
-        @click="selectedTab = tab"
-      >
+        :class="selectedTab === tab ? 'bg-green-700 text-white':'bg-white text-gray-600'"
+        @click="selectedTab = tab">
         {{ tab }}
       </button>
     </div>
 
     <p v-if="loading" class="mt-6 text-gray-500">Loading bookings...</p>
     <p v-else-if="error" class="mt-6 text-red-600">{{ error }}</p>
+
+
     <p v-else-if="filteredBookings.length === 0" class="mt-6 text-gray-500">
       No {{ selectedTab.toLowerCase() }} bookings.
     </p>
@@ -27,8 +28,8 @@
       <div
         v-for="booking in filteredBookings"
         :key="booking.id"
-        class="rounded-lg bg-white p-5 shadow"
-      >
+        class="rounded-lg bg-white p-5 shadow">
+        
         <div class="flex items-start justify-between gap-4">
           <div>
             <h2 class="text-lg font-semibold text-gray-900">
@@ -91,7 +92,7 @@ const selectedTab = ref('PENDING');
 const bookings = ref<Booking[]>([]);
 const loading = ref(true);
 const error = ref('');
-const actionId = ref<number | null>(null);
+const actionId = ref<number|null>(null);
 
 const filteredBookings = computed(() => {
   if (selectedTab.value === 'ALL') {

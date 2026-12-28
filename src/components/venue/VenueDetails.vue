@@ -1,5 +1,6 @@
 
 //common component to display venue details for both players and venue owners
+
 <template>
   <div>
     <p v-if="loading" class="text-gray-500">Loading venue...</p>
@@ -30,7 +31,7 @@
         </div>
       </div>
 
-      <div class="mt-6 grid grid-cols-1 gap-3 md:grid-cols-3">
+      <div class="mt-6 grid grid-cols-1 gap-3 ">
         <img
           v-for="image in images"
           :key="image.id"
@@ -44,15 +45,15 @@
         />
       </div>
 
-      <div class="mt-6 rounded-lg bg-white p-5 shadow">
+      <div class="mt-6 text-black rounded-lg bg-white p-5 shadow">
         <p>{{ venue.description }}</p>
         <p class="mt-3 text-gray-600">{{ venue.address }}, {{ venue.pincode }}</p>
         <p class="mt-1 text-gray-600">{{ venue.phone }} · {{ venue.email }}</p>
       </div>
 
-      <div class="mt-6 rounded-lg bg-white p-5 shadow">
+      <div class="mt-6 text-black rounded-lg bg-white p-5 shadow">
         <h2 class="text-xl font-semibold">Spaces</h2>
-        <div v-for="space in spaces" :key="space.id" class="mt-3 border-t pt-3">
+        <div v-for="space in spaces" :key="space.id" class="mt-3  pt-3">
           <p class="font-semibold">{{ space.name }}</p>
           <p class="text-sm text-gray-600">
             {{ space.sportName }} · Capacity {{ space.capacity }} · ₹{{ space.pricePerHour }}/hour
@@ -60,9 +61,9 @@
         </div>
       </div>
 
-      <div class="mt-6 rounded-lg bg-white p-5 shadow">
+      <div class="mt-6 text-black rounded-lg bg-white p-5 shadow">
         <h2 class="text-xl font-semibold">Operating hours</h2>
-        <div v-for="hours in operatingHours" :key="hours.dayOfWeek" class="mt-2 flex justify-between">
+        <div v-for="hours in operatingHours" :key="hours.dayOfWeek" class="mt-2 text-gray-600 flex justify-between">
           <span>{{ hours.dayOfWeek }}</span>
           <span v-if="hours.openingTime">{{ hours.openingTime }} - {{ hours.closingTime }}</span>
           <span v-else>Closed</span>

@@ -4,14 +4,14 @@
     <p class="mt-2 text-gray-600">Step {{ currentStep }} of 3</p>
 
     <div class="mt-4 flex gap-2 text-sm">
-      <span :class="currentStep === 1 ? 'font-bold text-green-700' : 'text-gray-400'">1. Details</span>
-      <span :class="currentStep === 2 ? 'font-bold text-green-700' : 'text-gray-400'">2. Spaces</span>
-      <span :class="currentStep === 3 ? 'font-bold text-green-700' : 'text-gray-400'">3. Hours</span>
+      <span :class="currentStep === 1 ? 'font-bold text-green-700' :'text-gray-400'">1. Details</span>
+      <span :class="currentStep === 2 ? 'font-bold text-green-700' :'text-gray-400'">2. Spaces</span>
+      <span :class="currentStep === 3 ? 'font-bold text-green-700' :'text-gray-400'">3. Hours</span>
     </div>
 
     <form class="mt-6 max-w-xl" @submit.prevent="handleNext">
       <div v-if="currentStep === 1">
-        <h2 class="text-lg font-semibold">Venue Details</h2>
+        <h2 class="text-lg text-black font-semibold">Venue Details</h2>
 
         <input v-model="form.name" class="input-field" placeholder="Venue name" />
         <input v-model="form.description" class="input-field" placeholder="Description" />
@@ -27,22 +27,19 @@
           type="file"
           accept="image/*"
           multiple
-          class="mt-2"
+          class="mt-2 text-black"
           @change="handleImageChange"
         />
         <p class="mt-2 text-sm text-gray-500">
           {{ form.images.length }} image(s) selected
         </p>
       </div>
+      <!-- //==================================================================================================== -->
 
       <div v-if="currentStep === 2">
-        <h2 class="text-lg font-semibold">Spaces</h2>
+        <h2 class="text-lg text-blackfont-semibold">Spaces</h2>
 
-        <div
-          v-for="(space, index) in form.spaces"
-          :key="index"
-          class="mt-4 rounded border p-4"
-        >
+        <div v-for="(space, index) in form.spaces" :key="index" class="mt-4 text-black rounded border p-4">
           <input v-model="space.name" class="input-field" placeholder="Space name" />
 
           <select v-model="space.sportId" class="input-field">
@@ -65,13 +62,16 @@
           </button>
         </div>
 
-        <button type="button" class="mt-4 rounded border px-4 py-2" @click="addSpace">
+        <button type="button" class="mt-4 text-black rounded border px-4 py-2" @click="addSpace">
           Add another space
         </button>
       </div>
 
+    <!-- //==================================================================================================== -->
+
+
       <div v-if="currentStep === 3">
-        <h2 class="text-lg font-semibold">Operating hours</h2>
+        <h2 class="text-lg font-semibold text-black">Operating hours</h2>
         <p class="mt-2 text-sm text-gray-500">
           Tick Closed if the venue does not open on that day.
         </p>
@@ -79,19 +79,18 @@
         <div
           v-for="hours in form.operatingHours"
           :key="hours.dayOfWeek"
-          class="mt-4 rounded border p-4"
+          class="mt-4 text-black rounded border p-4"
         >
           <div class="flex items-center justify-between">
             <p class="font-semibold">{{ hours.dayOfWeek }}</p>
             <label class="flex items-center gap-2 text-sm">
-              <input v-model="hours.closed" type="checkbox" />
-              Closed
+              <input v-model="hours.closed" type="checkbox" />Closed
             </label>
           </div>
 
           <div v-if="!hours.closed" class="mt-3 grid grid-cols-2 gap-3">
-            <input v-model="hours.openingTime" type="time" class="input-field" />
-            <input v-model="hours.closingTime" type="time" class="input-field" />
+          <input v-model="hours.openingTime" type="time" class="input-field" />
+          <input v-model="hours.closingTime" type="time" class="input-field" />
           </div>
         </div>
       </div>
@@ -194,11 +193,9 @@ const handleNext = async () => {
 
   if (currentStep.value === 2) {
     const invalidSpace = form.spaces.some(
-      (space) => !space.name || !space.sportId || space.capacity < 1
-    );
-
+      (space) => !space.name ||!space.sportId ||space.capacity< 1);
     if (invalidSpace) {
-      error.value = 'Please fill all space details';
+      error.value ='Please fill all space details';
       return;
     }
   }
@@ -207,7 +204,6 @@ const handleNext = async () => {
     const invalidHours = form.operatingHours.some(
       (hours) => !hours.closed && (!hours.openingTime || !hours.closingTime)
     );
-
     if (invalidHours) {
       error.value = 'Please enter opening and closing times, or mark the day as closed';
       return;

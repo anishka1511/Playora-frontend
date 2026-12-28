@@ -41,17 +41,17 @@
       <form v-else class="flex flex-col gap-4" @submit.prevent="saveProfile">
         <div>
           <label class="text-sm text-gray-500">Name</label>
-          <input v-model="form.name" type="text" class="mt-1 w-full rounded border p-2" />
+          <input v-model="form.name"  type="text" class="input-field" />
         </div>
 
         <div>
           <label class="text-sm text-gray-500">Email</label>
-          <input v-model="form.email" type="email" class="mt-1 w-full rounded border p-2" />
+          <input v-model="form.email" type="email" class="input-field" />
         </div>
 
         <div>
           <label class="text-sm text-gray-500">Phone</label>
-          <input v-model="form.phone" type="text" class="mt-1 w-full rounded border p-2" />
+          <input v-model="form.phone" type="text" class="input-field" />
         </div>
 
         <div class="flex gap-2">

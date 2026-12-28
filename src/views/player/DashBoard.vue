@@ -7,7 +7,7 @@
     <p v-else-if="error" class="mt-6 text-red-600">{{ error }}</p>
     <p v-else-if="venues.length === 0" class="mt-6 text-gray-500">No venues available.</p>
 
-    <div v-else class="mt-6 grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-3">
+    <div v-else class="mt-6 grid grid-cols-3 gap-5">
       <div
         v-for="venue in venues"
         :key="venue.id"

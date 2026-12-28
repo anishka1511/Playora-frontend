@@ -28,12 +28,31 @@
                 </nav>
             </div>
 
-            <button class="block w-full text-center bg-green-700 text-white rounded-lg p-3 my-2">
+            <button
+                class="block w-full text-center bg-green-700 text-white rounded-lg p-3 my-2"
+                @click="handleLogout"
+            >
                 Logout
             </button>
         </div>
     </aside>
 </template>
+
+<script setup lang="ts">
+import { useRouter } from 'vue-router';
+import { useAuthStore } from '../../stores/authStore';
+
+const router = useRouter();
+const authStore = useAuthStore();
+
+const handleLogout = async () => {
+    try {
+        await authStore.logout();
+    } finally {
+        router.push('/login');
+    }
+};
+</script>
 
 <style scoped>
 @reference "../../style.css";
