@@ -2,8 +2,8 @@ import api from "./api";
 
 import type { SignUpRequest , LoginRequest, AuthUser} from "../types/auth";
 
-export const registerUser= async(data: SignUpRequest)=>{
-    const response= await api.post('/api/auth/register',data);
+export const registerUser = async (data: SignUpRequest) => {
+    const response = await api.post<AuthUser>('/api/auth/register', data);
     return response.data;
 }
 

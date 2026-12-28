@@ -8,7 +8,7 @@
     <div class="mt-4 flex flex-wrap gap-2">
       <button
         class="rounded px-4 py-2 text-sm"
-        :class="selectedSport === 'ALL' ? 'bg-green-700 text-white' : 'bg-white'"
+        :class="selectedSport === 'ALL' ? 'bg-green-700 text-white' : 'bg-white text-black'"
         @click="selectedSport = 'ALL'"
       >
         All
@@ -18,7 +18,7 @@
         v-for="sport in sports"
         :key="sport.id"
         class="rounded px-4 py-2 text-sm"
-        :class="selectedSport === sport.name ? 'bg-green-700 text-white' : 'bg-white'"
+        :class="selectedSport === sport.name ? 'bg-green-700 text-white' : 'bg-white text-black'"
         @click="selectedSport = sport.name">
         {{ sport.name }}
       </button>
@@ -43,10 +43,13 @@
         <p class="mt-2 text-sm text-gray-700">
           Players: {{ match.joinedPlayers }} / {{ match.playersRequired }}
         </p>
-
-        <button class="green-button mt-4">
-          Join
-        </button>
+    <button
+  class="green-button mt-4 disabled:bg-gray-300 disabled:text-gray-500"
+  :disabled="alreadyJoined(match)"
+  @click="join(match.id)"
+>
+  {{ alreadyJoined(match) ? 'Joined' : 'Join' }}
+</button>
       </div>
     </div>
   </div>
@@ -54,11 +57,15 @@
 
 <script setup lang="ts">
 import { computed, onMounted, ref } from 'vue';
-import { getOpenMatches } from '../../services/matchService';
 import { getSports } from '../../services/venueService';
+import { getOpenMatches, joinMatch } from '../../services/matchService';
+import { getErrorMessage } from '../../utils/getErrorMessage';
+import { getProfile } from '../../services/authService';
 
+const currentUserId = ref<number | null>(null);
 type Match = {
   id: number;
+  playerIds: number[];
   spaceName: string;
   sportName: string;
   venueName: string;
@@ -72,6 +79,10 @@ type Match = {
 type Sport = {
   id: number;
   name: string;
+};
+
+const alreadyJoined = (match: Match) => {
+  return currentUserId.value !== null && match.playerIds.includes(currentUserId.value);
 };
 
 const matches = ref<Match[]>([]);
@@ -88,13 +99,26 @@ const filteredMatches = computed(() => {
   return matches.value.filter((match) => match.sportName === selectedSport.value);
 });
 
+const join = async (matchId: number) => {
+  error.value = '';
+
+  try {
+    await joinMatch(matchId);
+    matches.value = await getOpenMatches();
+  } catch (err: any) {
+    error.value = getErrorMessage(err, 'Could not join this match');
+  }
+};
+
 onMounted(async () => {
   try {
+    const profile = await getProfile();
+    currentUserId.value = profile.id;
     sports.value = await getSports();
     matches.value = await getOpenMatches();
   } catch (err) {
-    error.value = 'Could not load open matches';
-  } finally {
+    error.value = getErrorMessage(err, 'Could not load open matches');
+} finally {
     loading.value = false;
   }
 });

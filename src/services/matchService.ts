@@ -17,3 +17,9 @@ export const createMatch = async (data: {
     const response = await api.post('/api/player/matches', data);
     return response.data;
 };
+
+
+export const joinMatch = async (matchId: number) => {
+  const response = await api.post(`/api/player/open-matches/${matchId}/join`);
+  return response.data;
+};

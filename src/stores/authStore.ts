@@ -41,15 +41,22 @@ const addRole = async (data: LoginRequest) => {
 };
 
 
-    const signup= async(data: SignUpRequest)=>{
-        isLoading.value= true;
+ const signup = async (data: SignUpRequest) => {
+    isLoading.value = true;
 
-        try{
-            await registerUser(data);
-        }finally{
-            isLoading.value= false;
-        }
-    };
+    try {
+        const newUser = await registerUser(data);
+        user.value = newUser;
+        localStorage.setItem('token', newUser.token);
+        localStorage.setItem('activeRole', data.role);
+
+        isAuthenticated.value = true;
+        activeRole.value = data.role;
+    } finally {
+        isLoading.value = false;
+    }
+
+};
 
 
     const logout= async()=>{
