@@ -14,12 +14,12 @@
         </div>
 
         <div v-if="canManage" class="flex gap-2">
-          <button class="rounded bg-green-700 px-4 py-2 text-white">
+          <!-- <button class="rounded bg-green-700 px-4 py-2 text-white">
             Edit details
           </button>
           <button class="rounded border border-green-700 px-4 py-2 text-green-700">
             Add images
-          </button>
+          </button> -->
         </div>
 
         <div v-else class="flex gap-2">

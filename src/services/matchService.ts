@@ -23,3 +23,10 @@ export const joinMatch = async (matchId: number) => {
   const response = await api.post(`/api/player/open-matches/${matchId}/join`);
   return response.data;
 };
+
+
+//activty
+export const getHostedMatches = async () => {
+    const response = await api.get('/api/player/matches/hosted');
+    return response.data;
+};

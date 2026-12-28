@@ -126,3 +126,9 @@ export const createBooking = async (data: {
     const response = await api.post('/api/player/bookings', data);
     return response.data;
 };
+
+//activity
+export const getMyBookings = async () => {
+    const response = await api.get('/api/player/bookings');
+    return response.data;
+};
