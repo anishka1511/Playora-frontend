@@ -5,3 +5,15 @@ export const getOpenMatches = async () => {
     const response = await api.get('/api/player/open-matches');
     return response.data;
 };
+
+
+export const createMatch = async (data: {
+    spaceId: number;
+    matchDate: string;
+    startTime: string;
+    endTime: string;
+    playersRequired: number;
+}) => {
+    const response = await api.post('/api/player/matches', data);
+    return response.data;
+};

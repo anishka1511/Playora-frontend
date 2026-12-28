@@ -1,15 +1,15 @@
 <template>
   <div>
-    <h1 class="text-3xl font-bold text-gray-900">Book a space</h1>
-
+<h1 class="text-3xl font-bold text-gray-900">
+  {{ isMatchMode ? 'Create a match' : 'Book a space' }}
+</h1>
     <div class="mt-6 flex gap-2">
       <button
         v-for="space in spaces"
         :key="space.id"
-        class="rounded px-4 py-2"
+        class="rounded px-4 text-black py-2"
         :class="selectedSpace && selectedSpace.id === space.id ? 'bg-green-700 text-white' : 'bg-white'"
-        @click="selectSpace(space)"
-      >
+        @click="selectSpace(space)">
         {{ space.name }}
       </button>
     </div>
@@ -22,7 +22,7 @@
     </div>
 
     <div class="mt-6">
-      <label class="text-sm text-gray-600">Select date</label>
+      <label class=" text-gray-600">Select the date to check availability: </label>
       <input
         v-model="selectedDate"
         type="date"
@@ -45,11 +45,32 @@
         class="rounded p-3 text-black text-sm"
         :class="slot.available ? 'bg-white shadow' : 'bg-gray-300 text-gray-500'"
         :disabled="!slot.available || booking"
-        @click="bookSlot(slot)"
+        @click="handleSlotClick(slot)"
       >
         {{ slot.startTime }} - {{ slot.endTime }}
       </button>
     </div>
+
+    <div v-if="showMatchForm" class="card mt-6">
+        <p class="text-black">
+          {{ selectedDate }} · {{ selectedSlot.startTime }} - {{ selectedSlot.endTime }}
+        </p>
+        <p class="mt-2 text-sm text-gray-600">
+          Sport: {{ selectedSpace.sportName }}
+        </p>
+
+        <label class="mt-4 block text-sm text-gray-600">Players required, including you</label>
+        <input
+          v-model.number="playersRequired"
+          type="number"
+          min="2"
+          class="input-field"
+        />
+
+        <button class="green-button mt-4" @click="submitMatch">
+          Create match
+        </button>
+      </div>
   </div>
 </template>
 
@@ -62,6 +83,11 @@ import {
   checkSlot,
   createBooking
 } from '../../services/venueService';
+import { createMatch } from '../../services/matchService';
+
+const showMatchForm = ref(false);
+const selectedSlot = ref<any>(null);
+const playersRequired = ref(2);
 
 const route = useRoute();
 const venueId = Number(route.params.id);
@@ -74,6 +100,10 @@ const loadingSlots = ref(false);
 const booking = ref(false);
 const error = ref('');
 const success = ref('');
+
+
+
+const isMatchMode = route.query.mode === 'match';
 
 const selectSpace = async (space: any) => {
   selectedSpace.value = space;
@@ -133,6 +163,38 @@ const bookSlot = async (slot: any) => {
     await loadSlots();
   } finally {
     booking.value = false;
+  }
+};
+
+const handleSlotClick = async (slot: any) => {
+  if (isMatchMode) {
+    selectedSlot.value = slot;
+    showMatchForm.value = true;
+    error.value = '';
+    success.value = '';
+    return;
+  }
+
+  await bookSlot(slot);
+};
+
+const submitMatch = async () => {
+  error.value = '';
+  success.value = '';
+
+  try {
+    await createMatch({
+      spaceId: selectedSpace.value.id,
+      matchDate: selectedDate.value,
+      startTime: selectedSlot.value.startTime,
+      endTime: selectedSlot.value.endTime,
+      playersRequired: playersRequired.value
+    });
+
+    success.value = 'Match created.';
+    showMatchForm.value = false;
+  } catch (err) {
+    error.value = 'Could not create match';
   }
 };
 

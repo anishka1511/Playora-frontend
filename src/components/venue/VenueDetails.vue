@@ -28,6 +28,11 @@
           @click="goToBook">
           Book
         </button>
+         <button
+            class="rounded border border-green-700 px-4 py-2 text-green-700"
+            @click="goToCreateMatch">
+            Create match
+          </button>
         </div>
       </div>
 
@@ -97,6 +102,10 @@ const props = defineProps<{
 
 const goToBook = () => {
   router.push(`/player/venues/${props.venueId}/book`);
+};
+
+const goToCreateMatch = () => {
+  router.push(`/player/venues/${props.venueId}/book?mode=match`);
 };
 const loading = ref(true);
 const error = ref('');
