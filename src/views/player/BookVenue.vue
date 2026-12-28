@@ -15,7 +15,7 @@
     </div>
 
     <div v-if="selectedSpace" class="mt-6 rounded-lg bg-white p-5 shadow">
-      <h2 class="text-xl font-semibold">{{ selectedSpace.name }}</h2>
+      <h2 class="text-xl font-semibold text-black">{{ selectedSpace.name }}</h2>
       <p class="mt-2 text-gray-600">Sport: {{ selectedSpace.sportName }}</p>
       <p class="text-gray-600">Capacity: {{ selectedSpace.capacity }}</p>
       <p class="text-gray-600">Price: ₹{{ selectedSpace.pricePerHour }} / hour</p>
@@ -42,7 +42,7 @@
       <button
         v-for="slot in slots"
         :key="slot.startTime"
-        class="rounded p-3 text-sm"
+        class="rounded p-3 text-black text-sm"
         :class="slot.available ? 'bg-white shadow' : 'bg-gray-300 text-gray-500'"
         :disabled="!slot.available || booking"
         @click="bookSlot(slot)"
