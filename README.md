@@ -1,5 +1,55 @@
-# Vue 3 + TypeScript + Vite
+# Playora frontend
 
-This template should help get you started developing with Vue 3 and TypeScript in Vite. The template uses Vue 3 `<script setup>` SFCs, check out the [script setup docs](https://v3.vuejs.org/api/sfc-script-setup.html#sfc-script-setup) to learn more.
+This is the Vue app for Playora. Players can find venues, book a slot, create or join matches. Venue owners can add venues, spaces, photos and accept booking requests.
 
-Learn more about the recommended Project Setup and IDE Support in the [Vue Docs TypeScript Guide](https://vuejs.org/guide/typescript/overview.html#project-setup).
+Backend should be running on http://localhost:8080 before you start this.
+
+## What you need
+
+- Node.js
+- npm
+- backend running
+
+## Setup
+
+cd frontend
+npm install
+
+Create a `.env` file in the frontend folder:
+
+VITE_API_BASE_URL=http://localhost:8080
+
+Then start it:
+
+npm run dev
+
+App opens on http://localhost:5173
+
+Login and signup are on `/login` and `/signup`. After login, player goes to `/player/dashboard` and venue owner goes to `/venue-owner/dashboard`.
+
+Token is stored in localStorage. Axios sends it as Bearer token on every request.
+
+## Pages
+
+Player:
+- Home - list of venues
+- Venue details - spaces, hours, book or create match
+- Matches - open matches, join
+- My activity - your bookings and hosted matches
+- Profile
+
+Venue owner:
+- Home - dashboard counts
+- My Venues - add venue, spaces, photos, hours
+- Booking requests - accept or reject
+- Profile
+
+## Build
+
+npm run build
+
+## Notes
+
+- CORS on backend only allows http://localhost:5173, so keep this port.
+- If APIs fail with 401, login again. Token might be missing or expired.
+- If a new backend API is not working, restart the backend first.
